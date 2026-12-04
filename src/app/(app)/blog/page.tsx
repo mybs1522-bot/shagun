@@ -7,8 +7,15 @@ import { PostItem } from "@/components/post-item";
 import { Button } from "@/components/ui/button";
 import { getAllPosts } from "@/data/blog";
 
+const hasPosts = getAllPosts().length > 0;
+
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Blog: Architecture & Interior Design Tips",
+  description:
+    "Home design, interiors, modular kitchens and construction budgeting tips from Ar. Shagun Yadav, architect in Gurugram, Delhi NCR.",
+  alternates: { canonical: "/blog" },
+  // An empty blog page is thin content, so it stays out of Google until posts exist.
+  robots: hasPosts ? undefined : { index: false, follow: true },
 };
 
 export default function Page() {

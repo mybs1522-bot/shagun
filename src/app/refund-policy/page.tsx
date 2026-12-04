@@ -18,9 +18,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Cancellation & Refund Policy | Ar. Shagun",
+  title: "Cancellation & Refund Policy",
   description:
-    "Official cancellation and refund policy for architectural consultations, 3D design services, and digital resources by Ar. Shagun.",
+    "Official cancellation and refund policy for architectural consultations, 3D design services, and digital resources by Ar. Shagun Yadav.",
+  alternates: { canonical: "/refund-policy" },
 };
 
 export default function RefundPolicyPage() {

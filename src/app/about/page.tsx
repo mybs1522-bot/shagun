@@ -28,9 +28,11 @@ import { USER } from "@/data/user";
 import { VerifiedIcon } from "@/features/profile/components/verified-icon";
 
 export const metadata: Metadata = {
-  title: "About Ar. Shagun Yadav | Architect & Interior Designer",
+  title: { absolute: "About Ar. Shagun Yadav | Architect & Interior Designer, Gurugram" },
   description:
-    "Learn more about Ar. Shagun Yadav, founder of ArchBySha. Architectural planning, 3D interior design, budgeting estimations, and working hours.",
+    "About Ar. Shagun Yadav, architect and founder of ArchBySha in Gurugram, Delhi NCR: architectural planning, 3D interior design, budgeting estimations and working hours.",
+  alternates: { canonical: "/about" },
+  openGraph: { url: "/about", type: "profile", images: ["/opengraph-image"] },
 };
 
 export default function AboutPage() {

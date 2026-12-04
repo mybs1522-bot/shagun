@@ -1,11 +1,9 @@
 import dayjs from "dayjs";
-import { ProfilePage as PageSchema, WithContext } from "schema-dts";
 
 import { Confetti } from "@/components/confetti";
 import { Footer } from "@/components/footer";
 import { ScrollTop } from "@/components/scroll-top";
 import { SITE_INFO } from "@/config/site";
-import { VIETNAM_HOLIDAYS } from "@/config/site";
 import { USER } from "@/data/user";
 import { BooksSection } from "@/features/books/components/books-section";
 import { About } from "@/features/profile/components/about";
@@ -18,6 +16,7 @@ import { Services } from "@/features/profile/components/services";
 import { StickyHeader } from "@/features/profile/components/sticky-header";
 import { StoryHighlights } from "@/features/profile/components/story-highlights";
 import { cn } from "@/lib/cn";
+import { JsonLd } from "@/lib/json-ld";
 
 export const revalidate = 0;
 
@@ -26,9 +25,7 @@ export default async function Page() {
 
   return (
     <>
-      <script type="application/ld+json">
-        {JSON.stringify(websiteJsonLd)}
-      </script>
+      <JsonLd data={websiteJsonLd} />
 
       <StickyHeader />
 
@@ -63,25 +60,27 @@ export default async function Page() {
 
       <QuickActions />
 
-      <Confetti datesWithoutYear={[USER.dateOfBirth, ...VIETNAM_HOLIDAYS]} />
+      <Confetti datesWithoutYear={[USER.dateOfBirth]} />
 
       <ScrollTop className="bottom-[calc(4rem+env(safe-area-inset-bottom,0px))] lg:bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))]" />
     </>
   );
 }
 
-function getPageJsonLd(): WithContext<PageSchema> {
+function getPageJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
+    "@id": `${SITE_INFO.url}/#profilepage`,
+    url: SITE_INFO.url,
+    name: SITE_INFO.title,
+    description: SITE_INFO.description,
+    inLanguage: "en-IN",
     dateCreated: dayjs(USER.dateCreated).toISOString(),
     dateModified: dayjs().toISOString(),
-    mainEntity: {
-      "@type": "Person",
-      name: USER.displayName,
-      identifier: USER.username,
-      image: SITE_INFO.url + USER.avatar,
-    },
+    isPartOf: { "@id": `${SITE_INFO.url}/#website` },
+    // The full Person is described once in the root layout; this points to it.
+    mainEntity: { "@id": `${SITE_INFO.url}/#person` },
   };
 }
 

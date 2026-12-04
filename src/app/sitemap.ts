@@ -5,15 +5,28 @@ import { SITE_INFO } from "@/config/site";
 import { getAllPosts } from "@/data/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const posts = getAllPosts().map((post) => ({
-    url: `${SITE_INFO.url}/blog/${post.slug}`,
-    lastModified: dayjs(post.metadata.updatedAt).toISOString(),
-  }));
+  const now = dayjs().toISOString();
+  const posts = getAllPosts();
 
-  const routes = ["", "/blog"].map((route) => ({
-    url: `${SITE_INFO.url}${route}`,
-    lastModified: dayjs().toISOString(),
-  }));
+  const pages: MetadataRoute.Sitemap = [
+    { url: SITE_INFO.url, lastModified: now, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_INFO.url}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_INFO.url}/modular`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_INFO.url}/refund-policy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
+  ];
 
-  return [...routes, ...posts];
+  // The blog is only listed once it has real posts.
+  if (posts.length > 0) {
+    pages.push({ url: `${SITE_INFO.url}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.6 });
+    for (const post of posts) {
+      pages.push({
+        url: `${SITE_INFO.url}/blog/${post.slug}`,
+        lastModified: dayjs(post.metadata.updatedAt).toISOString(),
+        changeFrequency: "monthly",
+        priority: 0.6,
+      });
+    }
+  }
+
+  return pages;
 }

@@ -4,7 +4,6 @@ import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import Link from "next/link";
 
 import { ChanhDaiMark } from "@/components/chanhdai-mark";
-import { NavItemGitHub } from "@/components/nav-item-github";
 import { NavItemRSS } from "@/components/nav-item-rss";
 import { ToggleTheme } from "@/components/toggle-theme";
 
@@ -27,7 +26,6 @@ export function StickyHeader() {
 
           <div className="flex items-center gap-2">
             <NavItemRSS />
-            <NavItemGitHub />
             <ToggleTheme />
           </div>
         </div>

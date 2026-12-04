@@ -1,20 +1,90 @@
 import "@/styles/globals.css";
 
 import { Metadata, Viewport } from "next";
-import { WebSite, WithContext } from "schema-dts";
 
 import { Providers } from "@/components/providers";
-import { META_THEME_COLORS, SITE_INFO } from "@/config/site";
+import { BUSINESS, META_THEME_COLORS, SITE_INFO } from "@/config/site";
 import { USER } from "@/data/user";
 import { fontMono, fontSans } from "@/lib/fonts";
+import { JsonLd } from "@/lib/json-ld";
 
-function getWebSiteJsonLd(): WithContext<WebSite> {
+const PERSON_ID = `${SITE_INFO.url}/#person`;
+const BUSINESS_ID = `${SITE_INFO.url}/#business`;
+const WEBSITE_ID = `${SITE_INFO.url}/#website`;
+
+/**
+ * One connected graph so Google understands: this website belongs to the person
+ * Ar. Shagun Yadav, who founded the architecture practice ArchBySha.
+ * Only facts that are on the site are listed here (no invented ratings or phone).
+ */
+function getSiteJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: SITE_INFO.name,
-    url: SITE_INFO.url,
-    alternateName: [USER.username],
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        url: SITE_INFO.url,
+        name: SITE_INFO.name,
+        alternateName: USER.alternateNames,
+        description: SITE_INFO.description,
+        inLanguage: "en-IN",
+        publisher: { "@id": PERSON_ID },
+      },
+      {
+        "@type": "Person",
+        "@id": PERSON_ID,
+        name: USER.displayName,
+        alternateName: USER.alternateNames,
+        givenName: USER.firstName,
+        familyName: USER.lastName,
+        honorificPrefix: "Ar.",
+        jobTitle: "Architect & Interior Designer",
+        description: SITE_INFO.description,
+        url: SITE_INFO.url,
+        image: `${SITE_INFO.url}${USER.avatar}`,
+        worksFor: { "@id": BUSINESS_ID },
+        knowsAbout: BUSINESS.services,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: BUSINESS.city,
+          addressRegion: BUSINESS.region,
+          addressCountry: BUSINESS.country,
+        },
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": BUSINESS_ID,
+        name: BUSINESS.name,
+        alternateName: `${BUSINESS.name} by ${USER.displayName}`,
+        description: `Architecture and interior design studio of ${USER.displayName} in ${BUSINESS.city}, ${BUSINESS.regionLabel}.`,
+        url: SITE_INFO.url,
+        image: `${SITE_INFO.url}${USER.avatar}`,
+        founder: { "@id": PERSON_ID },
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: BUSINESS.city,
+          addressRegion: BUSINESS.region,
+          addressCountry: BUSINESS.country,
+        },
+        areaServed: BUSINESS.areaServed.map((name) => ({ "@type": "Place", name })),
+        knowsAbout: BUSINESS.services,
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Architecture & interior design services",
+          itemListElement: BUSINESS.services.map((name) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name },
+          })),
+        },
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "10:00",
+          closes: "19:00",
+        },
+      },
+    ],
   };
 }
 
@@ -25,38 +95,46 @@ export const metadata: Metadata = {
   },
   title: {
     template: `%s | ${SITE_INFO.name}`,
-    default: `${USER.displayName} - ${USER.jobTitle}`,
+    default: SITE_INFO.title,
   },
   description: SITE_INFO.description,
   keywords: SITE_INFO.keywords,
-  authors: [
-    {
-      name: "ncdai",
-      url: SITE_INFO.url,
+  applicationName: SITE_INFO.name,
+  authors: [{ name: USER.displayName, url: SITE_INFO.url }],
+  creator: USER.displayName,
+  publisher: USER.displayName,
+  category: "Architecture & Interior Design",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
     },
-  ],
-  creator: "ncdai",
+  },
+  // Paste the code from Google Search Console into GOOGLE_SITE_VERIFICATION on Vercel.
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
   openGraph: {
     siteName: SITE_INFO.name,
+    title: SITE_INFO.title,
+    description: SITE_INFO.description,
     url: "/",
+    locale: "en_IN",
     type: "profile",
     firstName: USER.firstName,
     lastName: USER.lastName,
     username: USER.username,
     gender: USER.gender,
-    images: [
-      {
-        url: SITE_INFO.ogImage,
-        width: 1200,
-        height: 630,
-        alt: SITE_INFO.name,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    creator: "@iamncdai", // Twitter username
-    images: [SITE_INFO.ogImage],
+    title: SITE_INFO.title,
+    description: SITE_INFO.description,
   },
   icons: {
     icon: [
@@ -91,7 +169,7 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${fontSans.variable} ${fontMono.variable}`}
       suppressHydrationWarning
     >
@@ -108,9 +186,7 @@ export default function RootLayout({
             `,
           }}
         />
-        <script type="application/ld+json">
-          {JSON.stringify(getWebSiteJsonLd())}
-        </script>
+        <JsonLd data={getSiteJsonLd()} />
       </head>
 
       <body>

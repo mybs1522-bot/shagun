@@ -1,23 +1,47 @@
 import { USER } from "@/data/user";
 
+/**
+ * The live domain. archbyshagun.in redirects to www, so www is the one true address.
+ * Google uses it for the canonical link, the sitemap and robots.txt.
+ */
+export const PRODUCTION_URL = "https://www.archbyshagun.in";
+
+function getSiteUrl() {
+  const fromEnv = process.env.APP_URL || process.env.NEXT_PUBLIC_APP_URL;
+  // Only trust APP_URL if it is a real address (not the old template domain).
+  if (fromEnv && !fromEnv.includes("chanhdai")) return fromEnv.replace(/\/+$/, "");
+  if (process.env.VERCEL) return PRODUCTION_URL;
+  return `http://localhost:${process.env.PORT || 1408}`;
+}
+
 export const SITE_INFO = {
   name: USER.displayName,
-  url: process.env.APP_URL || "https://chanhdai.com",
-  ogImage: USER.ogImage,
-  description: USER.bio,
+  url: getSiteUrl(),
+  title: USER.metaTitle,
+  description: USER.metaDescription,
   keywords: USER.keywords,
+};
+
+/** Where the practice is based and who it serves. Used in titles, text and schema. */
+export const BUSINESS = {
+  name: "ArchBySha",
+  city: "Gurugram",
+  region: "Haryana",
+  regionLabel: "Delhi NCR",
+  country: "IN",
+  areaServed: ["Gurugram", "New Delhi", "Noida", "Faridabad", "Delhi NCR", "India"],
+  services: [
+    "Architectural planning",
+    "Residential architecture",
+    "Interior design",
+    "3D interior visualisation",
+    "Modular kitchens and wardrobes",
+    "Construction budgeting and cost estimation",
+    "Architecture business consulting (ArchBIZ)",
+  ],
 };
 
 export const META_THEME_COLORS = {
   light: "#ffffff",
   dark: "#09090b",
 };
-
-export const SOURCE_CODE_GITHUB_URL = "https://github.com/ncdai/chanhdai.com";
-
-export const VIETNAM_HOLIDAYS = [
-  "2025-04-30", // Ngày Giải phóng Miền Nam
-  "2025-05-01", // Ngày Quốc tế Lao động
-  "2025-09-02", // Ngày Quốc khánh Việt Nam
-  "2025-11-20", // Ngày Nhà giáo Việt Nam
-];

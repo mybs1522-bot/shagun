@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import { ChanhDaiMark } from "@/components/chanhdai-mark";
 import { Footer } from "@/components/footer";
-import { NavItemGitHub } from "@/components/nav-item-github";
 import { NavItemRSS } from "@/components/nav-item-rss";
 import { ScrollTop } from "@/components/scroll-top";
 import { ToggleTheme } from "@/components/toggle-theme";
@@ -25,7 +24,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
               <div className="flex items-center gap-2">
                 <NavItemRSS />
-                <NavItemGitHub />
                 <ToggleTheme />
               </div>
             </div>

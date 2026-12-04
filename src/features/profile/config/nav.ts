@@ -1,11 +1,16 @@
-export const NAV_LINKS = [
+import { type LucideIcon, NotebookPenIcon } from "lucide-react";
+
+type NavLinkItem = { title: string; href: string; icon?: LucideIcon };
+
+export const NAV_LINKS: NavLinkItem[] = [
   {
     title: "About",
     href: "/about",
   },
   {
-    title: "Modular",
-    href: "/modular",
+    title: "Blog",
+    href: "/blog",
+    icon: NotebookPenIcon,
   },
   {
     title: "Books",

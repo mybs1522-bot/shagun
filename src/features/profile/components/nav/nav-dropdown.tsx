@@ -40,7 +40,10 @@ export function NavDropdown({ className }: { className?: string }) {
             className="font-mono text-sm"
             asChild
           >
-            <NavLink href={link.href}>{link.title}</NavLink>
+            <NavLink href={link.href}>
+              {link.icon && <link.icon className="size-4" aria-hidden="true" />}
+              {link.title}
+            </NavLink>
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

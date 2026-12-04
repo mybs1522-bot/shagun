@@ -14,13 +14,20 @@ export function Nav({
 }) {
   return (
     <nav className={cn("flex items-center gap-3", className)}>
-      {NAV_LINKS.map(({ title, href }) => {
+      {NAV_LINKS.map(({ title, href, icon: Icon }) => {
         const itemId = href?.split("#")[1] ?? "";
         const active = itemId === activeId;
 
         return (
           <NavItem key={href} href={href} active={active}>
-            {title}
+            {Icon ? (
+              <span className="inline-flex items-center gap-1.5">
+                <Icon className="size-4" aria-hidden="true" />
+                {title}
+              </span>
+            ) : (
+              title
+            )}
           </NavItem>
         );
       })}

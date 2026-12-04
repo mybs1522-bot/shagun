@@ -23,12 +23,12 @@ export function PostItem({
       )}
     >
       {post.metadata.image && (
-        <div className="relative select-none [&_img]:aspect-[1200/630] [&_img]:rounded-xl">
+        <div className="relative select-none [&_img]:aspect-video [&_img]:object-cover [&_img]:rounded-xl">
           <Image
             src={post.metadata.image}
             alt={post.metadata.title}
-            width={1200}
-            height={630}
+            width={1280}
+            height={720}
             priority={shouldPreloadImage}
           />
 

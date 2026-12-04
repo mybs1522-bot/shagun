@@ -41,6 +41,7 @@ export function QuickActions() {
                     // Fallback if service not found, scroll to services
                     const servicesEl = document.getElementById("services");
                     if (servicesEl) servicesEl.scrollIntoView({ behavior: "smooth" });
+                    else window.location.href = "/#services"; // e.g. on blog posts
                   }
                 }}>
                   <Phone className="animate-[ring_1.2s_ease-in-out_infinite]" />

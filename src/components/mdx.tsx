@@ -25,8 +25,11 @@ import { NpmCommands } from "@/types/unist";
 import { CodeBlockCommand } from "./code-block-command";
 import { CodeTabs } from "./code-tabs";
 import { CopyButton } from "./copy-button";
+import { Photo, Reel } from "./reel";
 
 const components: MDXRemoteProps["components"] = {
+  Reel,
+  Photo,
   table: Table,
   thead: TableHeader,
   tbody: TableBody,

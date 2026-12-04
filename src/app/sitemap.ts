@@ -17,7 +17,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // The blog is only listed once it has real posts.
   if (posts.length > 0) {
-    pages.push({ url: `${SITE_INFO.url}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.6 });
+    const newest = posts
+      .map((p) => dayjs(p.metadata.updatedAt))
+      .reduce((a, b) => (b.isAfter(a) ? b : a));
+    pages.push({ url: `${SITE_INFO.url}/blog`, lastModified: newest.toISOString(), changeFrequency: "weekly", priority: 0.6 });
     for (const post of posts) {
       pages.push({
         url: `${SITE_INFO.url}/blog/${post.slug}`,

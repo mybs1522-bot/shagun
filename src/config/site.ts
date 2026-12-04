@@ -29,6 +29,8 @@ export const BUSINESS = {
   region: "Haryana",
   regionLabel: "Delhi NCR",
   country: "IN",
+  /** Official profiles, so search engines and AI tools link them to this business. */
+  sameAs: ["https://www.instagram.com/archbyshagun/"],
   areaServed: ["Gurugram", "New Delhi", "Noida", "Faridabad", "Delhi NCR", "India"],
   services: [
     "Architectural planning",

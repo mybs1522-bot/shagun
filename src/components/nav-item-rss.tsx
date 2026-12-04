@@ -8,7 +8,7 @@ export function NavItemRSS() {
     <Button variant="outline" size="icon" asChild>
       <a href="/rss" target="_blank" rel="noopener noreferrer">
         <RssIcon />
-        <span className="sr-only">GitHub</span>
+        <span className="sr-only">RSS feed</span>
       </a>
     </Button>
   );

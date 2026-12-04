@@ -44,6 +44,7 @@ function getSiteJsonLd() {
         url: SITE_INFO.url,
         image: `${SITE_INFO.url}${USER.avatar}`,
         worksFor: { "@id": BUSINESS_ID },
+        sameAs: BUSINESS.sameAs,
         knowsAbout: BUSINESS.services,
         address: {
           "@type": "PostalAddress",
@@ -61,6 +62,7 @@ function getSiteJsonLd() {
         url: SITE_INFO.url,
         image: `${SITE_INFO.url}${USER.avatar}`,
         founder: { "@id": PERSON_ID },
+        sameAs: BUSINESS.sameAs,
         address: {
           "@type": "PostalAddress",
           addressLocality: BUSINESS.city,

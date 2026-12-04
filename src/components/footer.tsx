@@ -35,7 +35,7 @@ export function Footer({ showRefundPolicy = true }: FooterProps = {}) {
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-3">
           {showRefundPolicy && (
             <>
               <Link
@@ -47,6 +47,23 @@ export function Footer({ showRefundPolicy = true }: FooterProps = {}) {
               <span>•</span>
             </>
           )}
+          {[
+            ["Instagram", "https://www.instagram.com/archbyshagun/"],
+            ["Facebook", "https://www.facebook.com/archbyshagun"],
+            ["YouTube", "https://www.youtube.com/@archbyshagun"],
+          ].map(([name, href]) => (
+            <span key={name} className="flex items-center gap-3">
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener me"
+                className="transition-colors hover:text-foreground"
+              >
+                {name}
+              </a>
+              <span>•</span>
+            </span>
+          ))}
           <a
             href="mailto:hello@archbysha.com"
             className="transition-colors hover:text-foreground"

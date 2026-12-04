@@ -34,7 +34,7 @@ ${USER.displayName} is an architect and interior designer based in ${BUSINESS.ci
 
 Services: ${BUSINESS.services.join("; ")}.
 
-Instagram: ${BUSINESS.sameAs.join(", ")}
+Official profiles (@archbyshagun): ${BUSINESS.sameAs.join(", ")}
 
 ## Main pages
 

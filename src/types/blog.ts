@@ -6,7 +6,7 @@ export type PostMetadata = {
   thumbTitle?: string;
   /** Optional: the reel this post is based on. */
   video?: {
-    src: string; // self-hosted mp4, e.g. /images/blog/x/reel.mp4
+    src?: string; // legacy self-hosted mp4, no longer used (reels load from Instagram)
     poster: string;
     instagram?: string; // link to the original reel
     durationSeconds?: number;

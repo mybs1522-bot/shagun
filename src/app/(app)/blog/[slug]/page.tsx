@@ -99,7 +99,7 @@ function getPageJsonLd(post: Post) {
       name: title,
       description,
       thumbnailUrl: abs(video.poster),
-      contentUrl: abs(video.src),
+      embedUrl: igEmbed(video.instagram),
       uploadDate: dayjs(createdAt).toISOString(),
       duration: video.durationSeconds ? `PT${Math.round(video.durationSeconds)}S` : undefined,
       transcript: video.transcript,
@@ -214,4 +214,10 @@ export default async function Page({
       <QuickActions />
     </>
   );
+}
+
+/** https://www.instagram.com/p/CODE/ -> https://www.instagram.com/p/CODE/embed/ */
+function igEmbed(instagram?: string) {
+  const m = instagram?.match(/instagram\.com\/(?:p|reel|reels|tv)\/([A-Za-z0-9_-]+)/);
+  return m ? `https://www.instagram.com/p/${m[1]}/embed/` : undefined;
 }
